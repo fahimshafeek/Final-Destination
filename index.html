@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Aathi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+    <audio id="audio-hamilton" src="assets/hamilton.mpeg" preload="auto"></audio>
+    <audio id="audio-disk" src="assets/disk.mpeg" preload="auto"></audio>
+    <audio id="audio-steve" src="assets/urfrndsteve.mpeg" preload="auto"></audio>
+    <audio id="audio-closer" src="assets/closer.mpeg" preload="auto"></audio>
+    <audio id="audio-romeo" src="assets/romeo.mpeg" preload="auto"></audio>
+
+    <div id="start-screen">
+        <button id="start-btn">Click to Begin</button>
+    </div>
+
+    <div id="master-container">
+        
+        <section id="scene-shack" class="scene">
+            <div class="shack-camera">
+                <div class="shack-world">
+                    <div class="shack-roof">
+                        <div class="sky-background"></div>
+                        <div class="stars stars-small"></div>
+                        <div class="stars stars-medium"></div>
+                        <div class="stars stars-large"></div>
+                        <div class="the-star"></div>
+                        <div class="glass-grid"></div>
+                    </div>
+                    <div class="shack-interior">
+                        <div class="wood-walls"></div>
+                        <div class="lamp"><div class="lamp-glow"></div></div>
+                        <div class="couch">
+                            <img src="assets/lean.png" alt="Us Leaning" class="couple-img">
+                        </div>
+                    </div>
+                    <svg class="giant-tree" viewBox="0 0 100 200" preserveAspectRatio="none">
+                        <path d="M10,200 Q40,100 20,0 L-10,0 L-10,200 Z" fill="#0a0a0a"/>
+                        <path d="M10,200 Q35,100 15,0 L-10,0 L-10,200 Z" fill="#111111"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="scene-content">
+                <h1 class="fade-text shack-title">Every great story has a starting line.</h1>
+                <p class="fade-text shack-subtitle">Ours was here at The Shack...</p>
+            </div>
+        </section>
+
+        <section id="scene-f1" class="scene">
+            <div class="f1-car-container">
+                <svg class="f1-svg" width="300" height="80" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M190 45H175C171 45 167 41 165 37L155 15C153 10 148 7 142 7H95C85 7 76 15 76 25V28C76 30 74 32 72 32H35C30 32 25 36 25 41V45H10C7 45 5 47 5 50V55H195V50C195 47 193 45 190 45Z" fill="#00d2be"/>
+                    <circle cx="40" cy="45" r="12" fill="#111" stroke="#333" stroke-width="3"/>
+                    <circle cx="160" cy="45" r="12" fill="#111" stroke="#333" stroke-width="3"/>
+                    <rect x="2" y="38" width="6" height="12" fill="#ff0000" class="taillight-rect"/>
+                </svg>
+                <svg class="morphing-heart" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path id="shape-path" d="M 50,10 C 72.1,10 90,27.9 90,50 C 90,72.1 72.1,90 50,90 C 27.9,90 10,72.1 10,50 C 10,27.9 27.9,10 50,10 Z" fill="#ff0000"/>
+                </svg>
+            </div>
+            
+            <div class="scene-content f1-content">
+                <h2 class="f1-text f1-text1">Oh look at that, Hamilton going fast...</h2>
+                <h2 class="f1-text f1-text2">...but wait... what's that???</h2>
+                <h2 class="f1-text f1-text3">That's my heart racing even faster every time I see you.</h2>
+            </div>
+        </section>
+
+        <section id="scene-paata" class="scene">
+            <div class="glitch-bg"></div>
+            <div class="paata-container">
+                <img src="assets/steve.jpg" alt="Paata" class="paata-img" id="the-paata">
+                <div class="scene-content paata-text-box">
+                    <h2 class="paata-text p-text1">*RECORD SCRATCH*</h2>
+                    <h2 class="paata-text p-text2">Dont worry.....Daison didnt get a V-Day card from me!</h2>
+                    <h2 class="paata-text p-text3">...Anyway, back to being romantic.</h2>
+                </div>
+            </div>
+        </section>
+
+        <section id="scene-vault" class="scene">
+            <div class="vault-container">
+                <h2 class="vault-title">Behind every picture is a reason I love you.</h2>
+                <p class="vault-subtitle">(Hover over the photos)</p>
+                
+                <div class="gallery-wall">
+                    <div class="frame-container frame-anim">
+                        <div class="secret-note">"Even all the way across the world, my favorite view is still you."</div>
+                        <div class="photo-door photo-1"></div>
+                    </div>
+                    <div class="frame-container frame-anim">
+                        <div class="secret-note">"Everything about the way you talk, smile.....breathe...makes me wanna fall in love with you over and over again"</div>
+                        <div class="photo-door photo-2"></div>
+                    </div>
+                    <div class="frame-container frame-anim">
+                        <div class="secret-note">"Your eyes are as calming as the distant mountains, your voice so sweet it could give me diabetes from hearing you talk about the merry things, your face so beautiful you could blackmail me for anything with that cute look you got (pls dont)"</div>
+                        <div class="photo-door photo-3"></div>
+                    </div>
+                    <div class="frame-container frame-anim">
+                        <div class="secret-note">"Your happiness is my one true joy in life"</div>
+                        <div class="photo-door photo-4"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="scene-flight" class="scene">
+            <div class="cloud c1"></div>
+            <div class="cloud c2"></div>
+            <div class="cloud c3"></div>
+
+            <svg class="airplane-svg" viewBox="0 0 24 24" width="150" height="150" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                <line x1="-30" y1="12" x2="-5" y2="12" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 6"/>
+            </svg>
+            
+            <div class="scene-content flight-content">
+                <h2 class="flight-text flight-text1">Halfway across the world is a bit too far for a date night...</h2>
+                <h2 class="flight-text flight-text2">...so pack your bags, butterfly. We have a flight to catch.</h2>
+            </div>
+        </section>
+
+        <section id="scene-ticket" class="scene">
+            <div class="boarding-pass">
+                <div class="cutout cutout-top"></div>
+                <div class="cutout cutout-bottom"></div>
+                
+                <div class="ticket-main">
+                    <div class="ticket-header">
+                        <span class="airline-name">AIR FAHIM</span>
+                        <span class="flight-number">FLIGHT: V-DAY26</span>
+                    </div>
+                    <div class="ticket-route">
+                        <div class="city">
+                            <h1>TPE</h1>
+                            <p>Taipei</p>
+                        </div>
+                        <div class="plane-icon">✈</div>
+                        <div class="city">
+                            <h1 class="highlight">YOU</h1>
+                            <p>My Heart</p>
+                        </div>
+                    </div>
+                    <div class="ticket-details">
+                        <div class="detail"><label>PASSENGER</label><p>Aathi Kutty</p></div>
+                        <div class="detail"><label>CLASS</label><p>Blackout</p></div>
+                        <div class="detail"><label>SEAT</label><p>69F</p></div>
+                        <div class="detail"><label>DATE</label><p>FEB 14</p></div>
+                    </div>
+                </div>
+
+                <div class="ticket-stub">
+                    <div class="stub-header">BOARDING PASS</div>
+                    <div class="stub-barcode"></div>
+                    <div class="detail"><label>GATE</label><p>INFINITY</p></div>
+                    <div class="detail"><label>SEAT</label><p>69F</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="scene-finale" class="scene">
+            <div class="lanterns-container">
+                <div class="lantern l1"></div>
+                <div class="lantern l2"></div>
+                <div class="lantern l3"></div>
+                <div class="lantern l4"></div>
+                <div class="lantern l5"></div>
+            </div>
+            
+            <div class="finale-content">
+                <div class="glass-card">
+                    <h1>Happy Valentine's Day, Aathi.</h1>
+                    <p class="final-paragraph">From the starry skies of The Shack to the lantern-lit nights of Taipei, every moment with you just proves that you are my ultimate destination. I love you more than words could ever convey. Bebiiii i loveeee youuuu sooo muchh.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* --- THE FOUNDATION --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background-color: #050505; color: #ffffff; font-family: 'Arial', sans-serif; overflow-x: hidden; }
+
+/* Locks the body from scrolling until the user clicks the start button */
+body.locked { overflow: hidden; }
+
+/* THE START SCREEN */
+#start-screen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #050505; z-index: 9999; display: flex; justify-content: center; align-items: center; }
+#start-btn { padding: 15px 40px; font-size: 1.5rem; font-weight: bold; color: #fff; background: transparent; border: 2px solid #ff4d4d; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 0 20px rgba(255, 77, 77, 0.4); }
+#start-btn:hover { background: #ff4d4d; color: #000; box-shadow: 0 0 30px rgba(255, 77, 77, 0.8); }
+
+#master-container { position: relative; width: 100vw; height: 2000vh; }
+.scene { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; text-align: center; opacity: 0; visibility: hidden; }
+
+/* --- SCENE 1: THE SHACK --- */
+#scene-shack { z-index: 10; }
+.shack-camera { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; overflow: hidden; }
+.shack-world { position: absolute; bottom: 0; left: 0; width: 100vw; height: 200vh; }
+
+.scene-content { position: relative; z-index: 100; display: flex; flex-direction: column; gap: 20px; pointer-events: none; }
+.shack-title { font-size: 3.5rem; font-weight: bold; text-shadow: 0 5px 15px rgba(0,0,0,0.8); }
+.shack-subtitle { font-size: 1.5rem; color: #e6e6e6; text-shadow: 0 3px 10px rgba(0,0,0,0.8); }
+
+.shack-roof { position: relative; width: 100%; height: 100vh; background: #000; overflow: hidden; transform-origin: center center; }
+.sky-background { position: absolute; width: 100%; height: 100%; background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%); }
+.the-star { position: absolute; top: 50%; left: 50%; width: 2px; height: 2px; background-color: white; border-radius: 50%; box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.8); transform: translate(-50%, -50%); z-index: 10; will-change: transform; }
+
+.stars { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.stars-small { width: 1px; height: 1px; background: transparent; box-shadow: 10vw 10vh #fff, 20vw 30vh #fff, 50vw 15vh #fff, 70vw 40vh #fff, 80vw 10vh #fff, 90vw 50vh #fff, 15vw 70vh #fff, 40vw 80vh #fff, 60vw 60vh #fff, 85vw 85vh #fff, 30vw 45vh #fff, 75vw 75vh #fff, 5vw 25vh #fff, 25vw 5vh #fff, 45vw 85vh #fff, 95vw 15vh #fff, 65vw 25vh #fff, 55vw 55vh #fff, 35vw 75vh #fff, 85vw 35vh #fff; animation: twinkle 3s infinite alternate; }
+.stars-medium { width: 2px; height: 2px; background: transparent; box-shadow: 12vw 18vh #fff, 28vw 35vh #fff, 58vw 22vh #fff, 78vw 48vh #fff, 88vw 18vh #fff, 92vw 58vh #fff, 22vw 78vh #fff, 48vw 88vh #fff, 68vw 68vh #fff, 82vw 82vh #fff, 38vw 42vh #fff, 72vw 72vh #fff; animation: twinkle 4s infinite alternate-reverse; }
+.stars-large { width: 3px; height: 3px; background: transparent; box-shadow: 18vw 28vh #fff, 45vw 38vh #fff, 85vw 65vh #fff, 15vw 85vh #fff, 65vw 12vh #fff; animation: twinkle 2.5s infinite alternate; }
+@keyframes twinkle { 0% { opacity: 0.2; } 100% { opacity: 1; } }
+
+.glass-grid { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(15,15,15,0.95) 15px, transparent 15px) 0 0 / 25vw 100%, linear-gradient(rgba(15,15,15,0.95) 15px, transparent 15px) 0 0 / 100% 25vh, linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 40%, rgba(255,255,255,0.02) 60%, transparent 100%); transform: perspective(1000px) rotateX(45deg) scale(1.5); transform-origin: top; z-index: 2; backdrop-filter: blur(2px); }
+
+.shack-interior { position: relative; width: 100%; height: 100vh; background: linear-gradient(to bottom, #2c1a12, #0d0402); overflow: hidden; }
+.wood-walls { position: absolute; width: 100%; height: 100%; background: repeating-linear-gradient(to right, transparent, transparent 5.8vw, rgba(0,0,0,0.6) 5.8vw, rgba(0,0,0,0.6) 6vw); opacity: 0.3; }
+
+.lamp { position: absolute; bottom: 0; right: 15vw; width: 20px; height: 120px; background: #111; border-radius: 10px 10px 0 0; }
+.lamp-glow { position: absolute; top: -50px; left: -40px; width: 100px; height: 100px; background: radial-gradient(circle, rgba(255,165,0,0.5) 0%, transparent 60%); border-radius: 50%; animation: flicker 3s infinite alternate; }
+@keyframes flicker { 0% { opacity: 0.6; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1.1); } }
+
+.couch { position: absolute; bottom: 5vh; left: 50%; transform: translateX(-50%); width: 400px; height: 120px; background: #4a1f11; border-radius: 20px 20px 5px 5px; box-shadow: inset 0 20px 20px rgba(0,0,0,0.4), 0 20px 30px rgba(0,0,0,0.8); z-index: 5; }
+.couple-img { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); width: 130px; height: auto; z-index: 6; }
+
+.giant-tree { position: absolute; top: 0; left: 5vw; width: 30vw; height: 200vh; z-index: 3; filter: drop-shadow(15px 0 25px rgba(0,0,0,0.9)); pointer-events: none; }
+
+/* --- SCENE 2: The F1 Heartbeat --- */
+#scene-f1 { background-color: #050505; z-index: 20; }
+.f1-content { position: absolute; width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; z-index: 100; }
+.f1-text { position: absolute; font-size: 2.5rem; font-style: italic; opacity: 0; text-shadow: 0 4px 10px rgba(0,0,0,0.8); }
+.f1-car-container { position: absolute; display: flex; justify-content: center; align-items: center; width: 300px; height: 80px; right: -500px; z-index: 50; }
+.f1-svg { filter: drop-shadow(0px 10px 15px rgba(0, 210, 190, 0.2)); }
+.taillight-rect { filter: drop-shadow(0 0 10px red); }
+.morphing-heart { display: none; width: 40px; height: 40px; filter: drop-shadow(0 0 15px red) drop-shadow(0 0 30px red); }
+
+/* --- SCENE 3: PAATA CHAOS --- */
+#scene-paata { z-index: 30; }
+.glitch-bg { position: absolute; width: 100vw; height: 100vh; background: repeating-linear-gradient(45deg, #ffea00, #ffea00 20px, #000 20px, #000 40px); opacity: 0; }
+.paata-container { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100vw; height: 100vh; }
+.paata-img { width: 350px; border-radius: 20px; box-shadow: 0 0 50px #000; transform: scale(0) rotate(-180deg); }
+.paata-text-box { position: absolute; width: 100%; height: 100%; }
+.paata-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 3.5rem; font-weight: 900; color: #fff; text-shadow: 4px 4px 0 #000; opacity: 0; width: 80%; }
+
+/* --- SCENE 4: THE VAULT --- */
+#scene-vault { background-color: transparent; z-index: 40; }
+.vault-container { display: flex; flex-direction: column; align-items: center; gap: 40px; z-index: 2; }
+.vault-title { font-size: 3rem; font-weight: bold; color: #fff; opacity: 0; text-shadow: 0 5px 15px rgba(0,0,0,0.8); }
+.vault-subtitle { font-size: 1.2rem; color: #ccc; font-style: italic; margin-top: -30px; opacity: 0; }
+.gallery-wall { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; }
+.frame-container { width: 250px; height: 300px; perspective: 1500px; position: relative; opacity: 0; transform: translateY(50px); }
+.secret-note { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #1a1a1a; border: 2px solid #ff4d4d; border-radius: 8px; display: flex; justify-content: center; align-items: center; text-align: center; padding: 20px; box-sizing: border-box; box-shadow: inset 0 0 20px rgba(0,0,0,0.8); font-size: 1.1rem; color: #ffb3b3; line-height: 1.5; }
+.photo-door { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #fff; background-size: cover; background-position: center; border: 8px solid #fff; border-bottom: 35px solid #fff; border-radius: 4px; box-sizing: border-box; box-shadow: 0 10px 20px rgba(0,0,0,0.5); transform-origin: left center; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.8s ease; z-index: 2; cursor: pointer; }
+.photo-1 { background-image: url('assets/photo1.jpg'); }
+.photo-2 { background-image: url('assets/photo2.jpg'); }
+.photo-3 { background-image: url('assets/photo3.jpg'); }
+.photo-4 { background-image: url('assets/photo4.jpg'); }
+.frame-container:hover .photo-door { transform: rotateY(-115deg); box-shadow: 20px 10px 20px rgba(0,0,0,0.4); }
+
+/* --- SCENE 5: THE FLIGHT INVITATION --- */
+#scene-flight { background: linear-gradient(to bottom, #1a1a2e, #16213e, #0f3460, #e94560); z-index: 50; }
+.cloud { position: absolute; background: rgba(255, 255, 255, 0.15); border-radius: 50px; filter: blur(10px); z-index: 1; }
+.c1 { width: 400px; height: 80px; top: 20%; left: -50vw; }
+.c2 { width: 250px; height: 60px; top: 55%; right: -30vw; }
+.c3 { width: 500px; height: 120px; bottom: 10%; left: -60vw; }
+.airplane-svg { position: absolute; left: -20vw; filter: drop-shadow(0 15px 15px rgba(0,0,0,0.4)); z-index: 2; }
+.flight-content { position: absolute; width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; z-index: 100; }
+.flight-text { position: absolute; font-size: 2.5rem; font-style: italic; opacity: 0; text-shadow: 0 4px 10px rgba(0,0,0,0.8); }
+
+/* --- SCENE 6: THE BOARDING PASS --- */
+#scene-ticket { perspective: 2000px; z-index: 60; background-color: transparent; }
+.boarding-pass { position: relative; width: 700px; height: 250px; background: #ffffff; border-radius: 15px; display: flex; color: #111; box-shadow: 0 30px 60px rgba(0,0,0,0.6); transform-style: preserve-3d; }
+.cutout { position: absolute; width: 30px; height: 30px; background: #050505; border-radius: 50%; right: 23%; z-index: 10; }
+.cutout-top { top: -15px; }
+.cutout-bottom { bottom: -15px; }
+.ticket-main { flex: 3; padding: 25px; border-right: 3px dashed #ccc; display: flex; flex-direction: column; justify-content: space-between; }
+.ticket-header { display: flex; justify-content: space-between; font-weight: bold; color: #666; font-size: 0.9rem; letter-spacing: 2px; }
+.airline-name { color: #d10000; font-size: 1.2rem; }
+.ticket-route { display: flex; justify-content: space-between; align-items: center; margin: 15px 0; }
+.city h1 { font-size: 3.5rem; margin-bottom: 5px; font-weight: 900; }
+.city .highlight { color: #d10000; }
+.city p { font-size: 1rem; color: #555; font-weight: bold; text-transform: uppercase; }
+.plane-icon { font-size: 3rem; color: #ccc; transform: rotate(45deg); }
+.ticket-details { display: flex; justify-content: space-between; background: #f8f8f8; padding: 10px 15px; border-radius: 8px; }
+.detail label { display: block; font-size: 0.7rem; color: #888; font-weight: bold; margin-bottom: 5px; letter-spacing: 1px; }
+.detail p { font-size: 1.1rem; font-weight: bold; }
+.ticket-stub { flex: 1; padding: 25px; display: flex; flex-direction: column; justify-content: space-between; background: #fafafa; border-radius: 0 15px 15px 0; }
+.stub-header { text-align: center; font-weight: bold; letter-spacing: 2px; color: #d10000; font-size: 0.8rem; }
+.stub-barcode { height: 40px; width: 100%; margin: 15px 0; background: repeating-linear-gradient(to right, #111 0, #111 2px, transparent 2px, transparent 4px, #111 4px, #111 5px, transparent 5px, transparent 8px, #111 8px, #111 12px, transparent 12px, transparent 14px); }
+
+/* --- SCENE 7: THE FINALE --- */
+#scene-finale { background: radial-gradient(circle at bottom, #2b1010 0%, #000000 100%); z-index: 55; }
+.lanterns-container { position: absolute; width: 100vw; height: 100vh; overflow: hidden; z-index: 1; }
+.lantern { position: absolute; width: 40px; height: 60px; background: radial-gradient(circle at center, #ffaa00 0%, #ff4500 80%, #cc2000 100%); border-radius: 10px 10px 5px 5px; box-shadow: 0 0 20px 10px rgba(255, 100, 0, 0.6), inset 0 -5px 10px rgba(0,0,0,0.5); opacity: 0; }
+.l1 { left: 15%; bottom: -100px; transform: scale(0.8); }
+.l2 { left: 40%; bottom: -150px; transform: scale(1.2); }
+.l3 { left: 65%; bottom: -80px; transform: scale(0.9); }
+.l4 { left: 85%; bottom: -200px; transform: scale(1.5); }
+.l5 { left: 25%; bottom: -120px; transform: scale(0.7); }
+.finale-content { position: relative; z-index: 10; width: 100%; display: flex; justify-content: center; align-items: center; }
+.glass-card { background: rgba(25, 25, 25, 0.6); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 50px; width: 80%; max-width: 600px; box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.05); opacity: 0; transform: translateY(50px); }
+.glass-card h1 { font-size: 2.5rem; color: #ffb3b3; margin-bottom: 20px; text-shadow: 0 2px 10px rgba(255, 100, 100, 0.3); }
+.glass-card .final-paragraph { font-size: 1.2rem; line-height: 1.8; color: #e0e0e0; }
